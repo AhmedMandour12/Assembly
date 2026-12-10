@@ -1,4 +1,3 @@
-
 .model small
 ; Shared Constants
 INCLUDE DEFINE.INC
@@ -28,9 +27,11 @@ INCLUDE DEFINE.INC
      commandsString DB 13,10
      DB '==============================',13,10
      DB 'HELP',13,10
-     DB 'CALC',13,10
+     DB 'GUESS',13,10
+     DB 'BOOKS',13,10
      DB 'XO',13,10
      DB 'NOTEPAD',13,10
+     DB 'CALC',13,10
      DB 'TIME',13,10
      DB 'LOGOUT',13,10
      DB 'STATUS',13,10
