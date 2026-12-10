@@ -140,8 +140,8 @@ print endp
 ; clear screen
 
 draw proc
-    mov ax, 0003h ;Because the program calls Procedur?`draw`in almost every iteration.         
-    int 10h ;requests BIOS to perform a service
+    call ClearScrean
+
 
     mov dx,offset msgTitle  ;dx title of the text
     call PrintString
