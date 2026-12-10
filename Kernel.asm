@@ -26,8 +26,8 @@ Public PrintNewLine
 ;Procedures
 ;=================
 KernelStart PROC NEAR
-    Mov AX,@data
-    Mov DS,AX
+    ;Mov AX,@data
+    ;Mov DS,AX
     Call ClearScrean
     MOV DX,OFFSET welcomeMsg
     Call PrintString
@@ -82,10 +82,28 @@ ClearScrean Proc Near
     PUSH DX
     PUSH BX
     
-    MOV AH, 00H
-    MOV AL, 03H     ; Mode 03h: 80x25 text mode, 16 colors
+    MOV AX,0003H        ; Mode 03h:clear
     INT 10H
+    
+    ;---------------------------------------------------------------------------------------------
+    ; ---- Color number 0 (black) becomes purple ----
+    MOV AX,1010H                ; AH=10h (palette services), AL=10h (set one DAC color register)
+    MOV BX,0000H                ; BX = color number to change; 0 = black (the background)
+    MOV DH,18                   ; DH = red amount (0..63)
+    MOV CH,6                    ; CH = green amount; zero because purple has no green
+    MOV CL,9                  ; CL = blue amount (0..63)
+    INT 10H                     ; execute: color 0 is now red 42 + blue 42 = purple
 
+    ; ---- Color number 7 (light gray) becomes white ----
+    MOV AX,1010H                ; same service again (AX may be changed after the INT)
+    MOV BX,0007H                ; color number 7 = light gray (default text color)
+    MOV DH,63                   ; red at maximum
+    MOV CH,63                   ; green at maximum
+    MOV CL,63                   ; blue at maximum (all three at 63 = pure white)
+    INT 10H                     ; execute: color 7 is now white
+    ;-------------------------------------------------------------------
+    
+    
     
     ;Move Curser UP INT 10 AH 02
     MOV AH,02H
