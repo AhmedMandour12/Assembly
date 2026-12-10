@@ -18,6 +18,7 @@ INCLUDE DEFINE.INC
     cmdStatus   DB 'STATUS$'
     cmdExit     DB 'EXIT$'
     cmdCalc    DB 'CALC$'
+    cmdBooks   DB 'BOOKS$'
     cmdClear    DB 'CLEAR$'
     cmdTime    DB 'TIME$'
     cmdLogOut  DB 'LOGOUT$'
@@ -36,6 +37,7 @@ INCLUDE DEFINE.INC
         DB 'GUESS   - Game Where You Try To Guess The Number',13,10
         DB 'CALC    - Open calculator',13,10
         DB 'XO      - XO Game',13,10
+        DB 'Books   - Books Recomendation',13,10
         DB 'NOTEPAD - Notepad to write',13,10
         DB 'TIME    - Display current time',13,10
         DB 'LOGOUT  - LogOut The System',13,10
@@ -49,6 +51,7 @@ INCLUDE DEFINE.INC
     
 ; ---------- CODE ---------- 
 .code
+    Extrn Books:Near
     Extrn Notepad:Near
     Extrn xoGame:Near
     Extrn ClearScrean:Near
@@ -128,6 +131,13 @@ NotEqual:
         Call CompareString
         CMP AL,1
         JE NotePadCommand
+    ;Books
+        MOV SI,OFFSET commandBuffer
+        MOV DI,OFFSET cmdBooks
+        MOV CL,0
+        Call CompareString
+        CMP AL,1
+        JE BooksCommand
 
      ;Calc
         MOV SI,OFFSET commandBuffer
@@ -194,7 +204,11 @@ XOCommand:
        Call xoGame
        Call ReloadScreen
        JMP Finish  
-           
+BooksCommand:
+       Call ClearScrean
+       Call Books
+       Call ReloadScreen
+       JMP Finish
 NotePadCommand:
        Call ClearScrean
        Call Notepad
@@ -208,7 +222,7 @@ StatusCommand:
         Mov DX ,OFFSET statusMsg
         Call PrintString
         Mov DL,loginAttempts
-        ADD DL,'0'
+        ADD DL,'1'
         Call PrintChar
         JMP Finish
 ClearCommand:
