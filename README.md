@@ -427,7 +427,7 @@ MyCmdCommand:
 - [x] Notepad
 - [x] Book module
 - [ ] Multiple user accounts
-- [ ] Save Notepad content to a file
+- [x] Save Notepad content to a file
 
 ---
 
